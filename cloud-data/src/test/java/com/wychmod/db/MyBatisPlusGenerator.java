@@ -14,10 +14,10 @@ import java.util.Collections;
 public class MyBatisPlusGenerator {
     public static void main(String[] args) {
 
-        // 配置数据库连接参数
-        String userName = "root";
-        String password = "penghan123";
-        String serverInfo = "117.72.83.9:52375";
+        // 配置数据库连接参数（通过环境变量注入，避免明文硬编码）
+        String userName = System.getenv().getOrDefault("MYSQL_USERNAME", "root");
+        String password = System.getenv().getOrDefault("MYSQL_PASSWORD", "your_mysql_password");
+        String serverInfo = System.getenv().getOrDefault("MYSQL_SERVER_ADDR", "127.0.0.1:3306");
         String targetModuleNamePath = "/cloud-data";
         String dbName = "test_data";
         String[] tables = {
